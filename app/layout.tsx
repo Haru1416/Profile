@@ -27,13 +27,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning className={inter.className}>
       <body>
-        <ThemeProvider 
-          attribute="class" 
-          defaultTheme="system" 
-          enableSystem={true} 
-          storageKey="theme-preference"
-          disableTransitionOnChange={false}
-        >
+        <ThemeProvider defaultTheme="system" storageKey="theme-preference">
           <ThemeSwitch />
           <ShareButton />
           {children}
