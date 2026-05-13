@@ -1,0 +1,341 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Tema Claro - Cores da bandeira trans */
+    /* Azul: #5BCEFA | Rosa: #F5A9B8 | Branco: #FFFFFF */
+    --background: 199 95% 84%; /* Azul claro #5BCEFA */
+    --foreground: 220 20% 15%;
+
+    --primary: 350 77% 82%; /* Rosa #F5A9B8 */
+    --primary-foreground: 220 20% 15%;
+
+    --secondary: 199 80% 70%;
+    --secondary-foreground: 220 20% 15%;
+
+    --tertiary: 0 0% 100%; /* Branco */
+    --tertiary-foreground: 220 20% 15%;
+
+    --muted: 199 60% 90%;
+    --muted-foreground: 220 15% 35%;
+
+    --accent: 350 60% 88%;
+    --accent-foreground: 220 20% 15%;
+
+    --destructive: 4 90% 41%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 199 40% 75%;
+    --input: 199 40% 75%;
+    --ring: 350 77% 82%;
+
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 28px;
+    --radius-extra-large: 36px;
+    --radius-full: 9999px;
+  }
+
+  .dark {
+    /* Tema Escuro - Preto puro */
+    --background: 0 0% 0%; /* Preto puro */
+    --foreground: 0 0% 100%;
+
+    --primary: 350 77% 82%; /* Rosa da bandeira trans */
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 199 95% 84%; /* Azul da bandeira trans */
+    --secondary-foreground: 0 0% 0%;
+
+    --tertiary: 0 0% 100%;
+    --tertiary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 350 77% 82%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+      "Open Sans", "Helvetica Neue", sans-serif;
+    transition: background-color 300ms ease, color 150ms ease;
+  }
+}
+
+/* Material Design 3 Elevation Classes */
+.md3-elevation-1 {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+}
+.md3-elevation-2 {
+  box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15), 0 2px 4px 0 rgba(0, 0, 0, 0.12);
+}
+.md3-elevation-3 {
+  box-shadow: 0 10px 20px 0 rgba(0, 0, 0, 0.15), 0 3px 6px 0 rgba(0, 0, 0, 0.1);
+}
+.md3-elevation-4 {
+  box-shadow: 0 15px 25px 0 rgba(0, 0, 0, 0.15), 0 5px 10px 0 rgba(0, 0, 0, 0.05);
+}
+.md3-elevation-5 {
+  box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Material You shape classes - usando Tailwind nativo quando possível */
+.md3-shape-small {
+  border-radius: 0.5rem;
+}
+.md3-shape-medium {
+  border-radius: 1rem;
+}
+.md3-shape-large {
+  border-radius: 1.75rem;
+}
+.md3-shape-extra-large {
+  border-radius: 2.25rem;
+}
+.md3-shape-full {
+  border-radius: 9999px;
+}
+
+/* Material You ripple effect */
+.md3-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.md3-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.md3-ripple:active::after {
+  opacity: 0.2;
+}
+
+.dark .md3-ripple::after {
+  background-color: black;
+}
+
+/* Ajuste para o tema escuro */
+.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Animação de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Evitar transições em carregamento inicial */
+.no-transitions * {
+  transition: none !important;
+}
+
+/* Interruptor de tema estilizado */
+.theme-switch-button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  overflow: visible;
+}
+
+.theme-switch-button:hover {
+  transform: scale(1.1);
+}
+
+.theme-switch-button:active {
+  transform: scale(0.95);
+}
+
+.sun-moon-container {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+/* Sol - design simplificado */
+.sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s, transform 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-hidden {
+  opacity: 0;
+  transform: scale(0.5) rotate(45deg);
+}
+
+.sun-circle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #ffd700;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* Lua */
+.moon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.moon-hidden {
+  opacity: 0;
+  transform: scale(0.5) rotate(-45deg);
+}
+
+.moon-circle {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background-color: #c4c9d1;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(196, 201, 209, 0.6);
+}
+
+.moon-crater {
+  position: absolute;
+  background-color: #a7adb7;
+  border-radius: 50%;
+}
+
+.moon-crater-1 {
+  width: 8px;
+  height: 8px;
+  top: 30%;
+  left: 30%;
+}
+
+.moon-crater-2 {
+  width: 5px;
+  height: 5px;
+  top: 50%;
+  left: 60%;
+}
+
+.moon-crater-3 {
+  width: 6px;
+  height: 6px;
+  top: 65%;
+  left: 35%;
+}
+
+/* Transições suaves para cores */
+* {
+  transition-property: background-color, border-color, color;
+  transition-timing-function: ease;
+  transition-duration: 150ms;
+}
+
+/* Desabilitar transições em elementos que não precisam */
+img, svg, video, canvas {
+  transition: none;
+}
+
+/* Animação de balançar para opções de compartilhamento e redes sociais */
+@keyframes swingAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.share-option:hover,
+.social-button:hover {
+  animation: swingAnimation 0.6s ease;
+  transform: translateY(-2px);
+}
